@@ -31,9 +31,9 @@ const animals = {
 let captureStorage = [];
 
 const captureProbabilities = {
-  red: { red: 50, gold: 20, green: 5 },
-  gold: { red: 80, gold: 50, green: 20 },
-  green: { red: 100, gold: 80, green: 50 }
+  red: { red: 50, gold: 80, green: 100 },
+  gold: { red: 20, gold: 50, green: 80 },
+  green: { red: 5, gold: 20, green: 50 }
 };
 
 function attemptCapture(trapperType, animalType) {

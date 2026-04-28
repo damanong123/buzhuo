@@ -41,8 +41,12 @@ const keys = {
     ArrowUp: false,
     ArrowDown: false,
     ArrowLeft: false,
-    ArrowRight: false
+    ArrowRight: false,
+    ' ': false
 };
+
+let isCaptureCooldown = false;
+const captureCooldown = 500;
 
 let animals = [];
 const animalSpawnInterval = 3000;
@@ -53,7 +57,15 @@ class Animal {
     constructor(type) {
         this.type = type;
         this.radius = 20;
-        this.speed = 1 + Math.random();
+        
+        if (type === 'red') {
+            this.speed = 1.5 + Math.random() * 1;
+        } else if (type === 'gold') {
+            this.speed = 1 + Math.random() * 0.8;
+        } else {
+            this.speed = 0.5 + Math.random() * 0.5;
+        }
+        
         this.direction = Math.random() * Math.PI * 2;
         this.moveTimer = 0;
         
@@ -243,6 +255,41 @@ function isInCaptureRange(animal) {
     return distance < player.radius + 35 + animal.radius;
 }
 
+function getNearestAnimalInRange() {
+    let nearestIndex = -1;
+    let nearestDistance = Infinity;
+    
+    for (let i = 0; i < animals.length; i++) {
+        const animal = animals[i];
+        if (isInCaptureRange(animal)) {
+            const dx = animal.x - player.x;
+            const dy = animal.y - player.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < nearestDistance) {
+                nearestDistance = distance;
+                nearestIndex = i;
+            }
+        }
+    }
+    
+    return nearestIndex;
+}
+
+function triggerCapture() {
+    if (isCaptureCooldown) return;
+    
+    const animalIndex = getNearestAnimalInRange();
+    if (animalIndex !== -1) {
+        isCaptureCooldown = true;
+        attemptCapture(animalIndex);
+        setTimeout(() => {
+            isCaptureCooldown = false;
+        }, captureCooldown);
+    } else {
+        showMessage('附近没有可捕捉的小动物！', 'info');
+    }
+}
+
 async function attemptCapture(animalIndex) {
     const animal = animals[animalIndex];
     
@@ -366,7 +413,10 @@ function gameLoop() {
 
 function init() {
     document.addEventListener('keydown', (e) => {
-        if (e.key in keys) {
+        if (e.key === ' ') {
+            e.preventDefault();
+            triggerCapture();
+        } else if (e.key in keys) {
             keys[e.key] = true;
             e.preventDefault();
         }
@@ -407,7 +457,7 @@ function init() {
     
     gameLoop();
     
-    showMessage('欢迎来到动物捕捉游戏！使用 WASD 移动，点击动物捕捉。', 'info');
+    showMessage('欢迎来到动物捕捉游戏！使用 WASD 移动，空格键捕捉附近的小动物。', 'info');
 }
 
 init();
