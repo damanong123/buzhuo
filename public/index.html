@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动物捕捉小游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🎮 动物捕捉小游戏</h1>
+            <div class="game-info">
+                <div class="trapper-selector">
+                    <label>当前捕捉器：</label>
+                    <button id="trapper-red" class="trapper-btn active" data-type="red">🔴 红色</button>
+                    <button id="trapper-gold" class="trapper-btn" data-type="gold">🟡 金色</button>
+                    <button id="trapper-green" class="trapper-btn" data-type="green">🟢 绿色</button>
+                </div>
+                <div class="stats">
+                    <span>捕捉成功：<strong id="capture-count">0</strong></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-main">
+            <canvas id="gameCanvas" width="1200" height="700"></canvas>
+            <div class="game-sidebar">
+                <div class="storage-panel">
+                    <h3>📦 捕捉仓库</h3>
+                    <div class="storage-list" id="storageList">
+                        <p class="empty-text">仓库空空如也...</p>
+                    </div>
+                    <button id="clearStorage" class="btn-danger">清空仓库</button>
+                </div>
+                <div class="info-panel">
+                    <h3>📖 游戏说明</h3>
+                    <div class="info-content">
+                        <p><strong>移动：</strong>WASD 或 方向键</p>
+                        <p><strong>捕捉：</strong>空格键（自动捕捉最近的小动物）</p>
+                        <p><strong>切换捕捉器：</strong>点击上方按钮</p>
+                        <hr>
+                        <h4>捕捉概率：</h4>
+                        <div class="probability-table">
+                            <p>🔴 红色动物：红捕捉器50% | 金20% | 绿5%</p>
+                            <p>🟡 金色动物：红捕捉器80% | 金50% | 绿20%</p>
+                            <p>🟢 绿色动物：红捕捉器100% | 金80% | 绿50%</p>
+                        </div>
+                        <hr>
+                        <h4>动物出现概率：</h4>
+                        <p>🔴 红色（顶级食肉）：10%</p>
+                        <p>🟡 金色（次级食肉）：20%</p>
+                        <p>🟢 绿色（食草）：80%</p>
+                        <p class="note">* 每种动物独立判断是否出现</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="message-container" id="messageContainer"></div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
