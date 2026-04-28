@@ -49,8 +49,9 @@ let isCaptureCooldown = false;
 const captureCooldown = 500;
 
 let animals = [];
-const animalSpawnInterval = 3000;
-const animalMaxCount = 8;
+const animalSpawnInterval = 1500;
+const animalMaxCount = 18;
+const animalMinCount = 5;
 const animalMoveInterval = 50;
 
 class Animal {
@@ -75,7 +76,7 @@ class Animal {
         } while (this.isCollidingWithPlayer());
         
         this.icon = animalIcons[type][Math.floor(Math.random() * animalIcons[type].length)];
-        this.lifetime = 15000 + Math.random() * 10000;
+        this.lifetime = 25000 + Math.random() * 15000;
         this.createdAt = Date.now();
     }
     
@@ -140,18 +141,26 @@ class Animal {
 function spawnAnimals() {
     if (animals.length >= animalMaxCount) return;
     
+    const currentCount = animals.length;
+    const needForceSpawn = currentCount < animalMinCount;
+    
     const spawnChances = [
-        { type: 'red', chance: 10 },
-        { type: 'gold', chance: 20 },
-        { type: 'green', chance: 80 }
+        { type: 'red', chance: needForceSpawn ? 50 : 10 },
+        { type: 'gold', chance: needForceSpawn ? 70 : 20 },
+        { type: 'green', chance: needForceSpawn ? 95 : 80 }
     ];
     
+    let newAnimalsCount = 0;
     spawnChances.forEach(({ type, chance }) => {
         if (animals.length < animalMaxCount && Math.random() * 100 < chance) {
             animals.push(new Animal(type));
-            showMessage(`一只${getTypeText(type)}动物出现了！`, 'info');
+            newAnimalsCount++;
         }
     });
+    
+    if (newAnimalsCount > 0 && animals.length <= animalMaxCount - 2) {
+        showMessage(`${newAnimalsCount} 只小动物出现了！`, 'info');
+    }
 }
 
 function getTypeText(type) {
